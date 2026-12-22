@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version of this research preprint that you consulted."
+title: "The weak Hilbert basis conjecture in dimensions three and four"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-22
+url: "https://github.com/Puniru01/weak-hilbert-basis-3d-4d"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Puniru"
+  title: "The weak Hilbert basis conjecture in dimensions three and four"
+  year: 2026
+  url: "https://github.com/Puniru01/weak-hilbert-basis-3d-4d/blob/v1.0/paper.pdf"
+  notes: "Research preprint, version 1.0."

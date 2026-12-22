@@ -1,0 +1,30 @@
+{
+  "title": "The weak Hilbert basis conjecture in dimensions three and four",
+  "author": "Puniru",
+  "version": "1.0",
+  "date": "2026-12-22",
+  "origin": "AIM 345, stage XIV",
+  "archived_project_sha256": "36d211da9beef6e624f1a92131a903005667d4027ed3d56f5d4eda318c18d58a",
+  "theorem_map": {
+    "Theorem 1": "G14-122, G14-125",
+    "Lemma 2": "G14-123",
+    "Lemma 3": "G14-126",
+    "Lemma 4": "G14-127"
+  },
+  "internal_sources_sha256": {
+    "HilbertThree.tex": "752d257f2afba91d3ddb11d06e34f62de7c54d7e96aa5ed21ac316371aa3b424",
+    "HilbertFour.tex": "91aae41b43c7a4bf43e8dff700d7c85fb0aca7d5c98acfd7eac4adb91b787538",
+    "CheckHilbert/Decisions.tsv": "91353b84487230258e4145c202a2447ae57073e8c8ad1f85d67d13e9edfef995",
+    "CheckHilbertFour/Decisions.tsv": "732f7e659ed11e386f9ba53faa190f6cc5455ea42d31b282a5cdbfa7c97ee5c0"
+  },
+  "published_files_sha256": {
+    "README.md": "2e570b25e1c0f32a96b50e28eb8b503bea6a03aa679c4b0faf6bb57769b2dffb",
+    "CITATION.cff": "43187e4fce5f8612e9725232e81dff50791c3c03f361502ef9c76b095114434e",
+    "CHANGELOG.md": "35460afb5b551709439d40f0420fffb19eb271b31572b0f0116cb63478325ee3",
+    ".gitignore": "f6122aeec12a42d3830b623077c45ef6bfdf7ee5ab8316f066a6577483165bc2",
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
+    "paper.tex": "b76e4f68fce13107f722a65037a2c795d7b833840d045cdb1a17d08af6a8ed0a",
+    "paper.pdf": "913c8a9f1c58e753666a953e81653ce99d8a2a4a4a469bf40d83b7d96ba46c27",
+    "verification/README.md": "d16716e62aa974b4d8daee6db7024aec5ab3ba5fd4718bc6bd9a597fde8c812e"
+  }
+}

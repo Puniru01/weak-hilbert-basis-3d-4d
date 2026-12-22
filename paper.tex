@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,59,99}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={The weak Hilbert basis conjecture in dimensions three and four}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\title{The weak Hilbert basis conjecture\\in dimensions three and four}
+\author{Puniru}
+\date{22 December 2026 \quad\textperiodcentered\quad Version 1.0}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a pointed cone defined by integral inequalities in dimension three
+or four, we bound every linear functional on its Hilbert basis by a
+maximum of determinants. Each determinant contains the testing row
+and all its other rows come from the defining matrix. The testing row
+can be real and need not lie in the dual cone. This proves the weak
+Hilbert basis conjecture in these two dimensions. The four-dimensional
+argument uses a short lattice direction to reduce the problem to
+simultaneous rounding along three directions in the plane.
+\end{abstract}
+
+\section{Hilbert basis elements and signed minors}
+Let $U\in\Z^{m\times d}$ have rank $d$, with rows $u_1,\ldots,u_m$.
+The cone $C=\{y\in\R^d:Uy\ge0\}$ is pointed, since its lineality
+space is $\ker U$. Its Hilbert basis consists of the nonzero elements
+of $C\cap\Z^d$ that are indecomposable in this semigroup. For a row
+$c\in\R^{1\times d}$ set
+\[
+ M_U(c)=\max_{1\le i_1<\cdots<i_{d-1}\le m}
+ \big|\det(c,u_{i_1},\ldots,u_{i_{d-1}})\big|.
+\]
+We list the rows of a determinant in order. We allow redundant
+inequalities and cones of dimension smaller than $d$.
+
+\begin{theorem}\label{main}
+If $d\in\{3,4\}$ and $h$ belongs to the Hilbert basis of $C$, then
+\[
+                         |ch|\le M_U(c)
+                  \qquad(c\in\R^{1\times d}).
+\]
+The constant one is sharp in each dimension.
+\end{theorem}
+
+For each ordered set of $d-1$ distinct indices $I$, define the column
+$r_I$ by $cr_I=\det(c,u_{i_1},\ldots,u_{i_{d-1}})$. By separation,
+the theorem says exactly that $h\in\operatorname{conv}\{\pm r_I\}$.
+These columns may lie outside $C$. In dimension three they are
+cross products. Taking $U=I_d$, $h=e_d$ and $c=e_d^\top$ gives
+equality in both dimensions.
+
+\paragraph{Relation to the weak conjecture.}
+Henk, Kuhlmann and Weismantel~\cite[pp.~10--12]{HKW} consider
+an integer row $c$ nonnegative on $C$ (their $-a^\top$, after
+matching signs). Their weak conjecture bounds $ch$ by the largest
+absolute maximal minor after adjoining the testing row, namely
+$\max\{\Delta(U),M_U(c)\}$, where $\Delta(U)$ is the largest
+absolute $d$-row minor of $U$. Theorem~\ref{main} implies this
+bound. On these same dual directions, applying the conjectured
+inequality to $kc$ and dividing by $k$ would already give $ch\le
+M_U(c)$ in the limit. The feature of the formulation above is that
+it treats directions outside the dual cone as well.
+
+The strong conjecture uses normalized extreme rays in the cone.
+Kuhlmann and Xu~\cite[p.~4 and Appendix~A]{KX} give a counterexample
+to that formulation and discuss the weak version in terms of
+generators without the conformality requirement. The number of
+equations in their standard form is a different parameter from the
+ambient dimension $d$ here.
+
+\paragraph{Proof strategy.}
+A violation yields a family of projected rows with all maximal
+minors strictly smaller than one in absolute value. For $d=3$
+we find three planar directions whose possible rounding errors
+are incompatible with indecomposability. For $d=4$ a volume bound
+first permits us to eliminate one coordinate. Two related rounding
+conditions then have to hold in the same planar direction.
+
+\section{The planar argument for dimension three}
+\subsection{Three directions in the plane}
+
+\begin{lemma}[A planar frame]\label{lem:hexframe}
+Let $B$ be a finite spanning set of rows in $\R^2$, with
+$|\det(b,b')|<1$ for every two members. Either there is a
+nonzero integer column $z$ with $|bz|<1$ for all $b$, or
+there are integer
+columns $z_1,z_2,z_3$ summing to zero, any two forming a
+basis of $\Z^2$, with the following property. For every
+$b\in B\cup(-B)$, writing $w_i=bz_i$, if $w_i\ge1$
+then both other components lie strictly between $-1$ and zero.
+\end{lemma}
+\begin{proof}
+Adjoin the negatives and put
+\[
+        \lambda=\min_{0\ne z\in\Z^2}\max_{b\in B}|bz|.
+\]
+The minimum exists, since the maximum defines a norm. A minimizing
+column is primitive. Make it the second column of an integral
+unimodular basis and use the new coordinates $(X,Y)$ on rows.
+Thus $|Y|\le\lambda$. Choose a row $C=(t,\lambda)$.
+By adding an integer multiple of the second column to the first
+and changing the sign of the first if necessary, take
+$0\le t\le\lambda/2$. We will use
+\[
+                      (w_1,w_2,w_3)=(X,Y-X,-Y).
+\]
+
+The corresponding columns in this basis are $(1,0)^\top$, $(-1,1)^\top$ and $(0,-1)^\top$. If $\lambda<1$ the first alternative holds. Assume $\lambda\ge1$.
+
+Take $A=(a,p)$ with $a\ge\lambda$ and $B_0=(s,-q)$ with
+$s+q\ge\lambda$, using the definition of $\lambda$.
+The determinant of $A,C$ forces $p>0$, since
+$a\lambda-tp<1$. We have $s\ge0$ since $q\le\lambda$.
+If $q\le0$, then
+$s\lambda+tq\ge\lambda^2+(t-\lambda)q\ge1$,
+contradicting the determinant of $B_0,C$. If $s=0$ then
+$aq\ge1$, also impossible. Thus $s,q>0$.
+
+If $X\ge1$ then $X\lambda-tY<1$ gives $Y>0$.
+We have $Y<1$ by $Xq+Ys<1$ and $s+q\ge1$, and
+$X-Y<1$ by $t\le\lambda$. In particular $0<X-Y<1$.
+If $Y\ge1$ then $aY-pX<1$ gives $X>0$ and again
+$Xq+Ys<1$ gives $X<1$. Also $Y-X<1$ since
+$aY-pX=a(Y-X)+(a-p)X$ and $a\ge p$.
+Finally $X-Y\ge1$ requires $Y<0$ and $X>0$.
+Indeed the alternatives give $X\ge1$ or $-Y\ge1$,
+already excluded in this case by the preceding two tests
+and sign reversal. These same tests force $X,-Y<1$.
+This proves the claim, allowing a simultaneous sign reversal.
+\end{proof}
+
+\subsection{Integrality and the three excesses}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $d=3$]
+Suppose the inequality fails. The vector $h$ is primitive
+by indecomposability, so an integral unimodular coordinate
+change makes it $e_3$. Divide the testing row by $ch$.
+Write
+\[
+                  c=(x,1),\qquad u_j=(a_j,d_j),
+          \qquad b_j=a_j-d_jx .
+\]
+Here $a_j\in\Z^2$ is a row and $d_j$ a nonnegative integer.
+The projected rows $b_j$ span the plane and have pairwise
+absolute determinants strictly below one, by subtracting $d_jc$ from each $u_j$ and expanding along the last column. For any nonzero integer column $z$ and any $\delta\in[0,1]$
+with $\delta+xz\in\Z$, indecomposability requires failure of
+at least one of the bounds
+\begin{equation}\label{eq:splitstrip}
+             -d_j(1-\delta)\le b_j z\le d_j\delta
+                             \qquad\text{for all } j .
+\end{equation}
+Indeed the integer column $v=(z,-\delta-xz)$ in block notation
+then has $-d_j\le u_jv\le0$ for all $j$, so $-v$ and $e_3+v$
+give a nontrivial decomposition. Since $b_jz\equiv d_j\delta$
+modulo one, a violation lies at distance at least one from the interval.
+This excludes the first alternative of Lemma~\ref{lem:hexframe}.
+
+Take its three columns $z_i$. After possibly negating all
+three, we can choose $\delta_i\in[0,1]$ with
+\[
+              \delta_i+xz_i\in\Z,\qquad
+                      \delta_1+\delta_2+\delta_3=1 .
+\]
+In fact the fractional parts of $-xz_i$ sum to zero, one
+or two. In the last case all are nonzero and negation gives
+one. In the first case use $(1,0,0)$.
+
+Fix a row $b_j$ and put $w_i=b_j z_i$. We have $\sum w_i=0$.
+A violation of the lower endpoint in direction $i$ would give
+$w_i\le -1-d_j(1-\delta_i)$. The two other components would
+then be positive and strictly below one. For each $k\ne i$,
+$w_k\equiv d_j\delta_k$ modulo one forces $w_k\le d_j\delta_k$.
+Their sum is too small. Thus only upper violations can occur.
+For each direction $i$ select a violating row and form a
+$3\times3$ matrix with column $i$ consisting of its three
+evaluations. Its diagonal entries are $1+v_i$, with
+$v_i\ge d_j\delta_i$ for the selected row. The off-diagonal
+entries are $-p_{ki}$ with $0<p_{ki}<1$ by the lemma.
+In particular $d_j$ cannot be zero on a selected row,
+or all three evaluations would be integers. Thus
+\[
+                   V=\sum_i v_i\ge1,\qquad
+                  \sum_{k\ne i}p_{ki}=1+v_i .
+\]
+Every principal minor of order two has absolute value below
+one since any two directions form an integral basis. Consequently
+\[
+          v_i+v_k <p_{ik}p_{ki}<
+                         \tfrac12(p_{ik}+p_{ki})\qquad(i\ne k).
+\]
+On summing over the three unordered pairs we obtain
+$2V<(3+V)/2$, contradicting $V\ge1$.
+\end{proof}
+
+\section{Elimination in dimension four}
+\subsection{A short integral direction in three dimensions}
+
+\begin{lemma}[A short direction]\label{lem:threevolume}
+Let $B$ be a finite spanning set of real rows in dimension three,
+all of whose triple determinants have absolute value at most one.
+For
+\[
+  K=\{y: |by|\le1\text{ for all }b\in B\}
+\]
+we have
+\[
+  \operatorname{vol}(K)\ge8/3,\qquad
+  \min_{0\ne z\in\Z^3}\max_{b\in B}|bz|\le 3^{1/3}<3/2 .
+\]
+\end{lemma}
+\begin{proof}
+First, for a spanning set of plane rows of maximum absolute
+pair determinant $m$, the analogous polygon has area at least
+$2\sqrt2/m$. Indeed take a maximizing pair as coordinate rows,
+so that $m$ becomes one and the area in the new coordinates
+is $m$ times the old area. Denote the polygon in these
+coordinates by $P$. It contains the four points $\pm e_1,\pm e_2$ since
+every row is in $[-1,1]^2$. Adjoin the negatives of all rows
+and take $u=\max(a+b)$ over rows $(a,b)$. We have $1\le u\le2$.
+Then $(1/u,1/u)\in P$. For a maximizing row $(a,b)$ we
+have $a,b\ge0$ and $(-b,a)\in P$ by the determinant condition.
+In the first two quadrants, taking triangles from zero through
+these points to the adjacent axis points gives areas at least
+$1/u$ and $u/2$, respectively. Symmetry gives the required bound.
+
+For the volume argument alone apply a volume-preserving linear
+map making the covariance of the uniform measure on $K$ a
+scalar matrix $\sigma^2 I$, by diagonalizing and rescaling.
+The corresponding inverse change on the rows preserves the
+determinant bound. Let $h_0$ be the radius of the largest
+centered Euclidean ball in $K$. The mean squared radius on
+the ball is $3h_0^2/5$, and points outside the ball only increase
+this mean. Thus $\sigma\ge h_0/\sqrt5$.
+A longest defining row has length $1/h_0$. Slice the body
+perpendicularly to this row. On the central plane the projected
+rows have pair determinants at most $h_0$ in absolute value.
+Thus the central area $A$ is at least $2\sqrt2/h_0$.
+
+Write $f(t)$ for the area at signed distance $t$ from this
+plane, zero outside the body. Its square root is concave on
+the interval of sections. Here is a direct justification.
+For two planar convex regions of area one, write their
+parallel slice lengths as $a(x),b(y)$ and synchronize the
+coordinates $x,y$ by the accumulated area $s\in(0,1)$.
+At $(1-\theta)x+\theta y$ the slice of the Minkowski
+combination has length at least $(1-\theta)a+\theta b$.
+The derivative of the coordinate with respect to $s$ is
+$(1-\theta)/a+\theta/b$. Their product is at least one,
+so integration proves the unit-area assertion. The formula
+applies on compact subintervals and then by limits.
+Rescaling each region by its area square root and adjusting
+the mixing weights gives the square-root area inequality.
+Apply it to two sections using convexity of the body.
+
+Put $V=\operatorname{vol}(K)$, $R=3V/(2A)$.
+By symmetry and concavity the even comparison function
+$g(t)=A(1-|t|/R)_+^2$ with the same integral has second
+moment at least that of $f$. Indeed concavity gives
+$f(t)\ge A(1-|t|/h_0)^2$ on the section interval,
+so $R\ge h_0$. On the positive half the difference of the
+square roots can only change sign from positive to negative,
+by concavity and agreement at zero, and beyond $h_0$ the
+difference is nonpositive. Integrating against $t^2$
+after subtracting the squared crossing location proves
+the comparison. Consequently
+\[
+             \sigma^2\le R^2/10,\qquad
+             V\ge(2\sqrt{10}/3)A\sigma\ge8/3 .
+\]
+Return to the original coordinates. For $r>3^{1/3}$ the body
+$(r/2)K$ has volume greater than one, so two points in it
+agree modulo $\Z^3$, by cutting into unit boxes and translating
+the pieces. Their nonzero difference lies in $rK$. Lattice
+discreteness gives the assertion at the endpoint.
+\end{proof}
+
+\subsection{Two compatible systems of remainders}
+
+\begin{lemma}[Simultaneous rounding]\label{lem:doubleplane}
+Fix an integer $D\ge1$ and a real plane row $X$.
+For $j=1,\ldots,m$ take
+\[
+ a_j\in\Z^2,\quad d_j\in\Z_{\ge1},\quad k_j\in\Z,\quad
+ -d_j\le k_j\le 1,\qquad d'_j=d_j-Dk_j\ge0 .
+\]
+If $D\ge2$ require also that $k_j=-d_j$ implies $d_j=1$.
+Suppose the rows $b_j=a_j-d'_j X$ span the plane and have
+pair determinants strictly below one in absolute value.
+Then there are $0\ne z\in\Z^2$, $s,t\in\Z$ with $0\le t\le D$
+such that
+\begin{equation}\label{eq:doubleplane}
+                    0\le a_jz+d'_js+k_jt\le d_j
+                                  \qquad\text{for all }j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $z$, choose $T=Xz+s\in[0,1]$ and $E=(D+1)T-t\in[0,1]$
+with $s,t$ integral and $0\le t\le D$. One can take $T=\{Xz\}$ and $t=\lfloor(D+1)T\rfloor$. Write $w=b_jz$ and suppress the row
+index when inspecting one row. The tested integer is $w+P$
+with
+\begin{equation}\label{eq:tworem}
+  P=d'T+kt=
+    \begin{cases}
+       d'T+kt & k\ge0,\\
+       aT+pE  & k=-p<0,\quad a=d-p\ge0 .
+    \end{cases}
+\end{equation}
+In the second line the scalar $a$ denotes a multiplicity
+difference, separate from the indexed plane rows $a_j$.
+In particular $0\le P\le d$ in both cases. If $|w|<1$ then
+integrality gives both required bounds. Thus the first
+alternative of Lemma~\ref{lem:hexframe} suffices immediately.
+
+Take the three directions $z_i$ from its other alternative,
+choosing their common sign and $T_i$ so that
+$\sum_i T_i=1$, as in Theorem~\ref{main} for $d=3$.
+Choose $t_i$ and $E_i$ as above so that $\sum_i E_i$ is
+one or two. Indeed the ordinary fractional parts sum to
+zero, one or two. If zero, replace one zero with one,
+decreasing a positive $t_i$ by one, choosing the index with
+$T_i=1$ if it exists. This also ensures $t_i\le D$.
+
+Suppose all three directions fail, and for each $i$ select
+a violating row. For a violation below zero keep its three
+evaluations $b_jz_l$, and for a violation above $d$ negate
+them. The resulting row for $i$ has entry $-1-v_i$ at $i$
+with $v_i\ge0$. By the plane lemma the other two entries
+$q_{il}$ satisfy
+\begin{equation}\label{eq:planeq}
+   0<q_{il}<1,\qquad
+   \sum_{l\ne i}q_{il}=1+v_i,\qquad
+   q_{il}q_{li}>v_i+v_l+v_iv_l .
+\end{equation}
+The last inequality follows from the principal minor,
+as each pair of directions is unimodular.
+In particular $v_i<1$ and
+$V=\sum_i v_i<1$ by the same summation as in
+Theorem~\ref{main} for $d=3$. In a lower violation
+\[
+    v_i\ge P_i,\qquad q_{il}\equiv-P_l\pmod1 ,
+\]
+and in an upper violation
+\[
+    v_i\ge d-P_i,\qquad q_{il}\equiv P_l\pmod1 ,
+\]
+where all $P_l$ refer to this one selected row.
+Whenever we bound $q_{il}$ from above by a nonnegative
+expression congruent to it modulo one, we use $0<q_{il}<1$.
+
+We will use the following immediate consequence of
+\eqref{eq:planeq}. Given a probability triple $F$, say a
+selected row $i$ satisfies the comparison for $F$ if some
+$u_i>0$ has
+\begin{equation}\label{eq:comparef}
+             v_i\ge u_i F_i,\qquad
+             q_{il}\le u_i(1-F_l)\quad(l\ne i).
+\end{equation}
+No two rows $i,j$ can satisfy it for the same $F$.
+Indeed let $l$ be the third index. Then $1-F_l>0$ by the
+strict positivity of $q_{il}$. Hence
+\[
+     q_{li}>\frac{(1+v_l)v_i}{q_{il}}
+               \ge\frac{(1+v_l)F_i}{1-F_l}.
+\]
+Adding the corresponding inequality for $j$ contradicts
+$q_{li}+q_{lj}=1+v_l$.
+
+\paragraph{The case $\sum E_i=2$.}
+Put $F_i=1-E_i$, so that $\sum F_i=1$ and $\sum t_i=D-1$.
+For $k\ge0$ the sum of the three $P_l$ is $d-k\le d$.
+An upper violation is impossible. Indeed the two other
+evaluations have absolute value below one and their tested
+integers are nonnegative, while the sum of the three integers
+is $\sum_l P_l$. In a lower violation $v_i\ge d'T_i$.
+Here $d'>0$ since $d'=0$ makes all evaluations integers,
+excluded by~\eqref{eq:planeq}. We have
+$q_{il}\le d'(1-T_l)$ by congruence. This proves the
+comparison for $T$ with $u_i=d'$.
+
+For $k=-p<0$ a lower violation gives
+\[
+       v_i\ge aT_i+pE_i,\qquad
+       q_{il}\le a(1-T_l)+pF_l .
+\]
+Since $F_l\le E_i$ for $l\ne i$ and $T_i\le1-T_l$,
+these inequalities give the comparison for $T$ with
+$u_i=a+pE_i/T_i$ when $T_i>0$. If $T_i=0$, $v_i\ge0$
+is enough and one may take $u_i$ arbitrarily large provided
+both other $T_l<1$. Indeed $T_l=1$ for any $l$ would make
+every $E_i$ integral and their sum two impossible with
+$0\le t_i\le D$. An upper violation gives
+\[
+       v_i\ge a(1-T_i)+pF_i,\qquad
+       q_{il}\le aT_l+p(1-F_l) .
+\]
+This gives the comparison for $F$ with
+$u_i=p+a(1-T_i)/F_i$ using $T_l\le1-T_i$ and $F_i\le1-F_l$.
+The entries of $F$ are positive since the fractional parts
+sum to two. Thus some pair of rows satisfies the same
+comparison, a contradiction.
+
+
+\paragraph{The case $\sum E_i=1$.}
+Now $\sum t_i=D$, so every row has $\sum P_i=d$.
+Only lower violations can occur, by the same sum argument.
+Whenever $k\ge0$, or just $t_i=0$ for the selected index,
+we have the comparison for $T$ with $u_i=d'>0$,
+using $v_i\ge d'T_i$ and $q_{il}\le d'(1-T_l)$.
+For $D=1$ at least two $t_i$ vanish, already impossible.
+
+Assume $D\ge2$. For $k=-p<0$ and $a=0$ we have $p=d=1$
+by hypothesis. Then
+\begin{equation}\label{eq:pureE}
+                   v_i=E_i,\qquad q_{il}=1-E_l .
+\end{equation}
+Indeed $v_i\equiv E_i$ modulo one, $v_i\ge E_i$ and $v_i<1$.
+The same congruence argument and $0<q_{il}<1$ give the
+other entries. Such a row satisfies the comparison for $E$.
+Every remaining row, with $a,p\ge1$, has
+$v_i\ge aT_i+pE_i$. Without a row of the form~\eqref{eq:pureE}, summing $v_i\ge T_i$ would give $V\ge1$. Without a row with $k\ge0$, summing $v_i\ge E_i$ would do the same. Thus some row must have the form~\eqref{eq:pureE} and some row must have $k\ge0$.
+There cannot be two of either kind. Relabel so row $i$
+has~\eqref{eq:pureE}, row $j$ has $k\ge0$ and the third
+row $l$ has parameters $a,p\ge1$.
+
+Write $S=T_j+T_l>0$, positive by $q_{ji}\le d'_j S$,
+where $d'_j$ refers to the row selected for $j$.
+From~\eqref{eq:planeq} and the comparison for $T$ at $j$,
+\[
+             q_{ij}>(1+E_i)T_j/S,\qquad
+             q_{il}<(1+E_i)T_l/S .
+\]
+In particular $T_l>0$, and the principal minor for $i,l$
+gives
+\[
+             q_{li}>\frac{(1+E_i)v_l}{q_{il}}>aS.
+\]
+But $q_{li}\equiv -aT_i-pE_i\equiv aS-pE_i$ modulo one.
+Thus $aS<pE_i$. Using $q_{ij}=E_i+E_l$ and the principal
+minor for $i,j$ once more gives
+\[
+  q_{jl}=1+v_j-q_{ji}
+     < 1+v_j-\frac{E_i+(1+E_i)v_j}{E_i+E_l}
+     \le\frac{E_l}{E_i+E_l}.
+\]
+Here $E_l>0$. Hence $q_{lj}>v_l/q_{jl}>p(E_i+E_l)$.
+This contradicts
+\[
+         q_{lj}\equiv p(E_i+E_l)-aT_j\pmod1,\qquad
+         0\le aT_j\le aS<pE_i .
+\]
+Both cases are impossible. This proves the lemma.
+\end{proof}
+
+\subsection{Eliminating one coordinate}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $d=4$]
+Drop zero rows. If any row annihilates $h$, take its primitive
+part as a coordinate row, by integral unimodular change of
+basis. Restrict to its kernel. The remaining rows still
+have rank three on this hyperplane, and $h$ is indecomposable
+there. Apply Theorem~\ref{main} for $d=3$ on the hyperplane.
+Multiplying any of the resulting absolute determinants by the
+positive content of the chosen row gives a determinant in absolute value on the
+right-hand side of the claimed inequality, as required.
+
+Hence all evaluations on $h$ are strictly positive.
+Suppose the asserted bound fails. As in dimension three make
+$h$ the last unit column and normalize $ch=1$. Write
+$c=(x,1)$, $u_j=(A_j,d_j)$, with $d_j\ge1$ integral.
+The rows $A_j-d_j x$ span dimension three and have all triple
+determinants strictly below one in absolute value.
+By Lemma~\ref{lem:threevolume} take a primitive integer direction
+whose absolute evaluations are all strictly below $3/2$.
+Choose it as first coordinate column in the first three
+variables. By orienting it and adding an integral multiple
+of $h$, write
+\[
+          c=(-\tau,x',1),\quad u_j=(k_j,a_j,d_j),\quad
+       0\le\tau\le1/2,\quad |k_j+d_j\tau|<3/2 .
+\]
+Adding a multiple of $h$ leaves the projected evaluations
+unchanged. Thus $-d_j\le k_j\le1$. If all $k_j\le0$ then
+the negative first unit column and $h$ plus the first unit
+column decompose $h$.
+Choose a row with $k_j=1$ and smallest $d_j=D$ among such
+rows. Subtracting integral multiples of the first column
+from the two middle columns makes the chosen row $(1,0,0,D)$.
+Use $x',a_j$ for the updated middle rows. We have
+$d'_j=d_j-Dk_j\ge0$. For $D\ge2$ we have $\tau<1/4$
+since $1+D\tau<3/2$. Thus $k_j=-d_j$ implies $d_j=1$
+by $d_j(1-\tau)<3/2$.
+
+Set $X=x'/(1+D\tau)$. The projected chosen row is
+$(1+D\tau,-D x')$. Eliminating the first coordinate with
+this row leaves the two entries
+\[
+                 a_j-d_j x'+
+               \frac{k_j+d_j\tau}{1+D\tau} D x'
+                     =a_j-d'_jX .
+\]
+They span the plane, and the absolute pair determinants
+are less than $1/(1+D\tau)\le1$, by the triple test.
+Apply Lemma~\ref{lem:doubleplane}. The resulting integer
+column $(t-Ds,z,s)$ in block notation evaluates on every
+row between zero and $d_j$. Because $z\ne0$, it and its
+complement in $h$ give a nontrivial decomposition.
+\end{proof}
+
+\section*{Research disclosure}
+This work arose from a study of subset sums motivated by problem 345
+in the AIM collection. AI systems assisted with mathematical derivations,
+internal checks, literature searches and exposition. This preprint has
+not undergone external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{HKW}
+M.~Henk, S.~Kuhlmann and R.~Weismantel,
+\emph{On lattice width of lattice-free polyhedra and height of Hilbert bases},
+\href{https://doi.org/10.1137/21M145416X}{SIAM J. Discrete Math.} \textbf{36} (2022), no.~3.
+Page references are to
+\href{https://arxiv.org/abs/2110.02893v1}{arXiv:2110.02893v1}.
+
+\bibitem{KX}
+S.~Kuhlmann and L.~Xu,
+\emph{Sharp proximity bounds for integer programs with few rows},
+\href{https://arxiv.org/abs/2611.14052v1}{arXiv:2611.14052v1} (2026).
+\end{thebibliography}
+\end{document}
