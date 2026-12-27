@@ -4,6 +4,8 @@
 
 [英文论文 PDF](paper.pdf) · [LaTeX 源码](paper.tex) · [核验与来源](verification/README.md) · [引用信息](CITATION.cff)
 
+后续研究 · [五维弱 Hilbert 基猜想与非整数取等分类 · Dimension five, v1.0](https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions/tree/v1.0)
+
 ## 主要结论
 
 设 U 是有 d 列的满列秩整矩阵，行向量记为 u₁, …, uₘ。取锥 Ux ≥ 0 中非零、不能写成两个非零整点之和的整点 h。当 d = 3 或 4 时，对任意实数行向量 c，都有以下界。
